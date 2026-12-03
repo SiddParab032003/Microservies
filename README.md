@@ -1,6 +1,6 @@
 # Employee and Department Microservices
 
-Two Python HTTP services behind a single API gateway. Python 3 is the only requirement.
+Two Python HTTP services behind a single API gateway, with a React frontend. Python 3, Node.js 20.19+ (or 22.12+), and npm are required.
 
 ## Run
 
@@ -19,6 +19,17 @@ python3 gateway.py
 ```
 
 The gateway listens on port 8000. Employee and department services listen on localhost ports 8001 and 8002, respectively. Set `PORT` on each process to change its listening port; also set `EMPLOYEE_PORT` or `DEPARTMENT_PORT` on the gateway when changing a backend port. The gateway also supports `EMPLOYEE_HOST` and `DEPARTMENT_HOST` (both default to `127.0.0.1`). The supplied backend launchers bind only to localhost.
+
+Start the frontend in another terminal:
+
+```sh
+npm --prefix frontend install
+npm --prefix frontend run dev
+```
+
+Open the URL printed by Vite (normally `http://localhost:5173`). The frontend sends requests to `/api`, and the Vite development server forwards them to the gateway on port 8000. To use a different gateway address, set `GATEWAY_URL` when starting Vite.
+
+For a production frontend build, run `npm --prefix frontend run build`. Serve `frontend/dist` with a web server configured to proxy `/api/*` to the gateway, removing the `/api` prefix. Vite's development proxy is not included in the static build or preview server.
 
 ## Endpoints
 
